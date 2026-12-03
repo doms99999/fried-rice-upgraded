@@ -1,20 +1,20 @@
-// The Seriously Upgraded Fried Rice Recipe — entry program.
-// Writes the winning recipe text to entry.txt in the harness output dir.
-import { mkdirSync, writeFileSync } from "node:fs";
+// The Seriously Upgraded Fried Rice Recipe — revision entry program.
+// Writes the tournament-winning recipe text to entry.txt in the output dir.
+import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-// The upgrade: Balinese sambal matah folded through off-heat, so the
-// grains stay separate and dry while the flavour turns bright and hot.
+// The upgrade: dan dan noodle flavours rebuilt for the wok — crisp pork
+// bits, chilli crisp, black vinegar and Sichuan pepper over smoky rice.
 const recipeText = [
-  "Sambal-Matah Fried Rice. Serves 2, from 3 cups cold cooked rice.",
-  "Sauce: 2 tsp kecap manis, 1 Tbsp soy, 1 tsp fish sauce, 1/2 tsp sugar.",
-  "Protein: 150g prawns peeled. Veg/egg: 100g long beans 1cm, 2 eggs.",
-  "Aromatics: sambal matah - 4 shallots sliced, 2 lemongrass whites sliced fine, 5 bird chillies sliced, 3 lime leaves shredded, juice 1 lime, 3 Tbsp coconut oil heated till shimmering poured over. Plus 2 garlic minced.",
-  "Steps: 1) Mix sambal, pour hot oil, rest. 2) High heat oil 1 Tbsp: prawns 90 sec, set aside. 3) Eggs scramble 20 sec, set aside. 4) Garlic 10 sec, beans 1 min, rice 3 cups cold, press flat 60 sec, toss 2 min. 5) Sauce on pan edge 30 sec; return prawns/egg. 6) Off heat fold in half sambal matah; rest on top.",
-  "Variations: grilled chicken+extra lime; tofu+tempeh crumble.",
-  "Tips: 1) Day-old rice only. 2) Cook in one layer, no stirring first minute, for smoky crust. 3) Sambal goes on off-heat so grains stay dry and separate.",
+  "Dan Dan Fried Rice. Serves 2; 3 cups cold cooked rice.",
+  "Sauce: 2 Tbsp chilli crisp with its oil, 1 Tbsp light soy, 1 tsp black vinegar, 1 tsp sugar, 1/2 tsp Sichuan pepper.",
+  "Protein: 120g minced pork. Veg/egg: 40g preserved mustard greens chopped, 3 spring onions sliced, 2 eggs.",
+  "Aromatics: 2 garlic minced, 1 tsp ginger grated, 30g roasted peanuts crushed.",
+  "Steps: 1) High heat, 1 Tbsp oil: pork 3 min into crisp browned bits; set aside. 2) Eggs scramble 20 sec, set aside. 3) High heat: garlic, ginger, mustard greens 30 sec. 4) Rice in one layer, press flat 60 sec for smoky crust, toss 2 min. 5) Sauce on pan edge 20 sec; return pork/egg, toss 30 sec. 6) Off heat: Sichuan pepper, spring onions, peanuts; rest 1 min.",
+  "Variations: minced beef + extra chilli crisp; 100g minced mushrooms + tofu crumble.",
+  "Tips: 1) Day-old rice only. 2) Crisp pork fully first; press rice flat 60 sec for smoky crust - wet mince steams grains. 3) Pepper/peanuts off-heat: grains separate, crunchy, never soggy.",
 ].join(" ");
 
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDirectory, { recursive: true });
-writeFileSync(join(outputDirectory, "entry.txt"), recipeText + "\n", "utf8");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), recipeText + "\n", "utf8");
